@@ -1,0 +1,64 @@
+
+
+# while loop implemetation to generate pilot sequence
+# in the 1st big main
+
+
+
+use strict;
+
+use warnings;
+
+
+use List::Util qw(min);
+
+use Math::Complex;
+use Math::Complex ':pi';
+
+
+
+    
+    # this is the freq shifted signal from step 
+    my @shiftSeq = (10, 4, 7, 5,65,2,10,11);
+    
+
+  
+    my @out_matched_filter = (20, 24, 1);
+    
+    
+    my @newtestsignal = (2,3,1,5,23,4,3,28) ;
+    
+    
+  my @pilotSeq;  
+   
+
+
+      # Polyphase matched filtered shifted sequence
+    my @shiftSeqCopy = @shiftSeq;
+    
+    print"-->shiftSeqCopy = @{shiftSeqCopy} \n \n ";
+    
+    print"--> ********************* Entering while loop: ********************* \n \n";
+    
+    
+    
+    while (@shiftSeqCopy) {
+  
+        #splice(@array, offset, length, replacement_list)
+        
+        #If the @array, the offset, and the length is specified, ‘length’ number of elements starting from offset are removed
+        
+        my @seqSlice = splice(@shiftSeqCopy, 0, scalar @out_matched_filter);
+        
+       print"-->seqSlice = @{seqSlice} \n \n ";
+       
+       print"=============================================================== \n \n ";
+    
+    # store the spliced signal and then doing  a matched filtering    
+    # between seqslice and decimated polyphase impulse response from step 5
+    push @pilotSeq, @newtestsignal;
+    
+    print"-->pilotSeq = @{pilotSeq} \n ";
+      
+      
+    } 

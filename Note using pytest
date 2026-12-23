@@ -1,0 +1,20 @@
+
+
+
+Note to me when using Pytest:
+------------------------------------
+
+When I want to launch test, make sure that I open the terminal in the right directory
+
+In my case (structure of the repo):
+
+usdr_git
+	tools
+		Classe_Function(Folder)
+		Test (Folder, contains test script)
+		Main.py (entry point of the soft)
+	
+	
+Steps:
+1- open the terminal in tools directory
+2- type the follwing command: python -m pytest Test/test_matched_filter.py	

@@ -1,0 +1,118 @@
+
+
+
+# test matched filter
+
+use strict;
+
+use warnings;
+
+use Data::Dumper qw(Dumper);
+
+use List::Util qw(min);
+
+use Math::Complex;
+use Math::Complex ':pi';
+
+
+
+sub matchedFiltering {
+    
+    my @x       = @{$_[0]};
+    
+    my @h  = @{$_[1]};
+    
+    
+    
+    
+    print "h = @h \n \n ";
+    
+    
+    
+    my $offset  = @h/2;
+    my @out;
+
+
+    foreach my $n (0..$#x-$offset) {
+        my $bound = min(scalar @h, $n+$offset+1);
+
+        $out[$n] = $h[0] * $x[$n+$offset];
+        
+        print"--> Outer loop: index n= $n || h0 = $h[0] || x =  $x[$n+$offset] || bound = $bound || out = $out[$n] \n \n";
+        
+        foreach my $k (1..$bound-1) {
+            $out[$n] += $h[$k] * $x[$n+$offset-$k];
+            
+            
+         print" \t Inner loop: Index  = $k || h = $h[$k] || x = $x[$n+$offset-$k] || out = $out[$n] \n  ";            
+            
+            
+        }
+        
+        
+        print"\n \n";
+    }
+    
+    
+  print"============================================= \n \n";
+    
+    
+    print "\t \t Entering 2nd loop \n";
+    
+    
+    print"============================================= \n";  
+    
+    
+    foreach my $n (@x - $offset..$#x) {
+        my $d     = $n+1-(@x-$offset);
+        my $bound = min(scalar @h, @x+$d);
+
+        $out[$n] = $h[$d] * $x[$#x];
+        foreach my $k ($d + 1..$bound-1) {
+            $out[$n] += $h[$k] * $x[$#x -($k-$d)];
+        }
+    }
+
+    return \@out;
+}
+
+
+
+
+
+ # this is the freq shifted signal from step 
+    my @shiftSeq = (10, 4, 7, 5);
+    
+
+  
+    my @out_matched_filter;
+    
+    # the decimated impulse response
+    my @polyphaseProc = (10,4,11,5); 
+    
+    
+#call the function
+
+# the \@ --> means I pass the arrya by reference
+@out_matched_filter = @{matchedFiltering(\@shiftSeq,\@polyphaseProc)};
+
+
+ print"-->Out matched filter = @out_matched_filter \n ";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

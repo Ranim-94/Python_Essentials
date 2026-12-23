@@ -1,0 +1,74 @@
+use Data::Dumper qw(Dumper);
+
+use strict;
+
+use warnings;
+
+
+#
+# Generate an impulse reponse by decimation
+#
+#  $_[0] impulse reponse input
+#  $_[1] decimation factor
+#  $_[2] starting index on the impulse response
+#
+
+
+sub decimateFilter {
+    my $x = -1 + $_[2]; # -1 + 0 = -1 
+    
+    print "--> starting index of h: $_[2] \n \n" ;
+    
+    print "--> x: $x \n \n ";
+    
+    
+    my @h;
+    
+    print "************************************* \n \n " ;
+    
+    print "--> Initial impulse reponse: @{$_[0]} \n \n ";
+    
+    
+    
+    
+    print "************************************* \n \n " ;
+    
+    
+    
+    #my %local_grep;
+    
+    #my %local_grep = ++$x % $_[1] ;
+    
+    
+    print "--> Grep value:  $_[1]  \n" ;
+    
+    # ++x = 0 
+    # 0 % ( dec factor = 2) = 0
+    push @h, grep {not ++$x % $_[1] } @{$_[0]};
+    
+    print "--> h after grepping :";
+    
+    print Dumper \@h;
+    
+    @h = map { $_/eval(join("+", @h)) } @h;
+
+    print "Decimated Impulse Response: ";
+
+    print Dumper \@h;
+
+    return \@h;
+}
+
+
+
+
+my @dataIn = (10, 4, 111, 5, 6, 3, 8, 28, 11, 2, 1, 30, 21, 44, 1,20, 17, 3, 15); 
+
+my @h;
+
+@h = @{decimateFilter(\@dataIn,3, 0)};
+    
+  
+
+    
+

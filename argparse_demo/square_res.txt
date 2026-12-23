@@ -1,0 +1,1 @@
+square res of8.0= 64.0

@@ -1,0 +1,131 @@
+use Data::Dumper qw(Dumper);
+
+use strict;
+
+use warnings;
+
+my @estimatorSbseq = (1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1);
+
+    my @dataIn = @estimatorSbseq; # (1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1)
+    my %seq; # a dictionary
+   
+  print "--> 1) Original Data: @dataIn \n" ;
+  
+  print Dumper \%seq; 
+    
+    
+    print "================================================================== \n \n" ;
+
+    #here the $_[0] is $sps
+    
+  my  @pushed_data;
+
+
+  my @array_ex ;
+  
+  @array_ex = (1,22,4,5,5);
+  
+  
+  # allocate in dictionary seq'estimatorSbseq' and push the data in it 
+  @pushed_data = push @{$seq{'estimatorSbseq'}}, @estimatorSbseq ;
+    
+  
+    
+  print "--> 2) Pushed Data: @pushed_data \n \n" ;
+  
+  
+  print "**************** \n \n";
+   
+  print Dumper \%seq; 
+   
+  
+   
+  print "================================================================== \n \n" ;
+  
+  
+
+my @shifted_data ; # array declaration
+
+# shift data 1 unit to the left and dump it
+# create a 2nd hash for now
+@shifted_data = push@{$seq{'diff'}},shift@dataIn;
+
+# seq{'diff'} contains 1 for now
+
+print "--> 3) Shifted Data: @shifted_data \n" ;
+
+
+print "--> Data in after shift: @dataIn \n \n" ;
+
+print "**************** \n \n";
+   
+  print Dumper \%seq;
+
+
+print "================================================================== \n \n" ;
+
+print "--> 4) \n \n";
+
+
+# declaration of some variable for debugging purpose
+
+my @shift_data_val;
+
+my $key_var; 
+
+    foreach (1..$#estimatorSbseq) {
+   
+       
+    #  $# --> last index of estimatorSbseq
+    # this is foreach range based style loop 
+    
+       #print Dumper values %seq ;
+       
+       print"\n \n ";
+       
+       
+       $key_var = scalar @{$seq{'diff'}} - 1;
+       
+       print "--> key value = $key_var ||";
+       
+       #@shift_data_val = shift@dataIn; # shift the dataIn and store the updated value 
+       
+       print "data (before shift) = @dataIn  \n||";
+       
+       print " Before pushing: $seq{'diff'}->[scalar @{$seq{'diff'}} - 1]";
+       
+       # bitwise XOR between the seq[diff] element and shifted bit of dataIn
+       # then push the result to seq{'diff'}
+       push @{$seq{'diff'}}, $seq{'diff'}->[scalar @{$seq{'diff'}} - 1] ^ shift @dataIn;
+       
+       print " || After push: @{$seq{'diff'}} \n ";
+       
+       
+       print"************************************************************************* \n"
+       
+       
+       
+       
+    } # End foreach loop 
+    
+    
+    
+  #declare sample rate
+  
+  my $sps;
+  
+  $sps = 8;
+  
+  push @{$seq{'nrz'}}, map { (1 - 2 * $_) x $sps} @{$seq{'diff'}};
+
+    
+  print "**************** \n \n";
+    
+    
+    print Dumper \%seq; 
+     
+    
+  
+
+    
+

@@ -1,0 +1,99 @@
+
+
+
+
+
+Main
+	processPilotSeqs (1st function)
+	  some text replcamenet + PilotSeq [a big function]
+		
+	
+	processPilotWeights (2nd function)
+	
+===============================================================
+
+
+1st function: PilotSeq (the big one)
+-----------------------------------------------------------
+
+1)   Mapping + pulse sampling
+	In: Fs_sym, data bits (a known sequence)
+	Out: a Mapped sampled pulse according to NRZ
+
+
+2)  pulse shaping
+
+	In: - #taps,fcuttoff,bit_rate,
+	    - wavegenrate (to compute Decim factor),
+	    
+	out: a decimated h 		
+
+
+3) Matched filtering
+
+	In: sampled pulse (from 1), decimated h (from 2)
+
+	Out: out_matched filter
+
+
+4) shifted sequance
+
+	In: bit_rate,nshift(16 for both bit_rate), 
+	   out_matched filter (from 3)[a signal in general] 
+	
+	Out: shifted_signal where the initial part = out_matched_filter (the signal)
+	
+
+
+5) polyphase selectivity 
+
+	In: - shifted sequance (from step 4)
+	
+	
+ Bit rate: 600 bit/s || 100 bit/s
+ Fs_sym: 8 for both
+ fft_len: 4096|| 8192
+ channilizer.rate = 192K for both
+ hop size: 192k/600/8  || 192k/100/8
+ 
+ 
+	out: an impulse response
+
+	
+
+
+6) 
+
+	copy_shifted_signal = shifted_signal
+some while loop (each elemnt in shifted_signal) {
+
+	seq_sliced =  splice(copy_shifted_signal,0,scalar out_matched_filter)
+	
+	poly['in'] = seq_sliced
+	
+	push @pilotSeq, matched_filter(signal = poly[in],
+					h = poly_decimated_impulse_respnse)
+
+
+
+	}
+
+
+7) Seq_pretty_print (some formating , not very important)
+
+
+8) weight processing
+
+	In: - est.work_len = 12 (for both bit rate).
+	 - sps (Fs_sym) = 8 for both bit rate
+	 
+	
+		 
+
+
+
+
+
+	
+
+

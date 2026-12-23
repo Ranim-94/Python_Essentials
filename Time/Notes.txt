@@ -1,0 +1,5 @@
+
+
+Unix timestamp: it is a number of a seconds counted since Jan 1 1970.
+
+The date Jam1 1970 is referred to as epoch

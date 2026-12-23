@@ -1,0 +1,156 @@
+
+
+# while loop implemetation to generate pilot sequence
+# in the 1st big main
+
+
+
+use strict;
+
+use warnings;
+
+
+use List::Util qw(min);
+
+use Math::Complex;
+use Math::Complex ':pi';
+
+
+
+sub matchedFiltering {
+    
+    my @x       = @{$_[0]};
+    
+    my @h       = @{$_[1]};
+    
+    my $offset  = @h/2;
+    my @out;
+
+
+
+     
+  print"============================================= \n \n";
+    
+    
+    print "\t \t Entering 1st loop \n";
+    
+    
+    print"============================================= \n";  
+
+    foreach my $n (0..$#x-$offset) {
+        my $bound = min(scalar @h, $n+$offset+1);
+
+        $out[$n] = $h[0] * $x[$n+$offset];
+        
+       print"--> Outer loop: index n= $n || h0 = $h[0] || x =  $x[$n+$offset] || bound = $bound || out = $out[$n] \n \n";
+        
+        foreach my $k (1..$bound-1) {
+            $out[$n] += $h[$k] * $x[$n+$offset-$k];
+            
+        print" \t Inner loop: Index  = $k || h = $h[$k] || x = $x[$n+$offset-$k] || out = $out[$n] \n  ";     
+            
+            
+        }
+        
+         print "\n";
+    }
+    
+    
+    
+    
+       
+  print"============================================= \n \n";
+    
+    
+    print "\t \t Entering 2nd loop \n";
+    
+    
+    print"============================================= \n";  
+    
+    foreach my $n (@x - $offset..$#x) {
+        
+        my $d     = $n+1-(@x-$offset);
+        
+        my $bound = min(scalar @h, @x+$d);
+
+        $out[$n] = $h[$d] * $x[$#x];
+        
+      print"--> Outer loop: index n= $n || d = $d || bound = $bound \n \n";
+        
+        foreach my $k ($d + 1..$bound-1) {
+            $out[$n] += $h[$k] * $x[$#x -($k-$d)];
+            
+             print" \t Inner loop: Index  = $k || h = $h[$k] || x = $x[$#x -($k-$d)] || out = $out[$n] \n  ";
+            
+            
+        }
+        
+        
+         print "\n";
+        
+    }
+
+    return \@out;
+}
+
+
+
+
+    
+    # this is the freq shifted signal from step 
+    my @shiftSeq = (10, 4, 7, 5,12);
+    
+
+  
+    my @out_matched_filter = (20, 24,21);
+    
+    # the decimated impulse response
+    my @polyphaseProc = (10,4,11,5,13) ;
+    
+    
+  my @pilotSeq;  
+   
+
+
+my @newtestsignal;
+
+      # Polyphase matched filtered shifted sequence
+    my @shiftSeqCopy = @shiftSeq;
+    
+    print"-->shiftSeqCopy = @{shiftSeqCopy} \n \n ";
+    
+    print"--> ********************* Entering while loop: ********************* \n \n";
+    
+    
+  my $while_counter ;  
+    
+    $while_counter = 0;
+    
+    while (@shiftSeqCopy) {
+  
+        #splice(@array, offset, length, replacement_list)
+        
+        #If the @array, the offset, and the length is specified, ‘length’ number of elements starting from offset are removed
+        
+        my @seqSlice = splice(@shiftSeqCopy, 0, scalar @out_matched_filter);
+        
+
+      print"Start matched filtering , operation nb # $while_counter || input signal seqSlice = @{seqSlice}\n ";
+
+       # pass the array by reference using \@ 
+       @newtestsignal = @{matchedFiltering(\@seqSlice,\@polyphaseProc)};
+    
+    # store the spliced signal and then doing  a matched filtering    
+    # between seqslice and decimated polyphase impulse response from step 5
+    push @pilotSeq, @newtestsignal;
+    
+    
+    print"----------------------------------------------------------------------------------- \n";
+    
+    print"--> # $while_counter || Output matched filter pilotSeq = @{pilotSeq} \n \n ";
+    
+    print"************************************************************ \n \n ";
+      
+      $while_counter+= 1;
+      
+    } 

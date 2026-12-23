@@ -1,0 +1,109 @@
+
+
+# Matched Filter
+
+use Data::Dumper qw(Dumper);
+
+use strict;
+
+use warnings;
+
+
+use List::Util qw(min);
+
+
+
+    
+    # pulse shaped with Fs_sym, and NRZ mapped
+    my @x = (10, 4, 7, 5);
+    
+    # decimated impulse response of FIR filter
+    my @h = (10,4,11,5);
+    
+    my $offset  = @h/2;
+    
+    print "--> offset =  $offset \n \n";
+    
+    my @out;
+    
+
+   print"========================================================== \n";
+    
+    
+   print "\t Entering 1st loop ||  stop at = $#x-$offset \n";
+    
+    
+  print"========================================================== \n \n ";
+    
+
+
+    foreach my $n (0..$#x-$offset) {
+      
+      #  $# --> last index of estimatorSbseq
+      
+      
+      
+      
+        my $bound = min(scalar @h, $n+$offset+1);
+
+        # prepare the coeff of the filter
+        $out[$n] = $h[0] * $x[$n+$offset];
+        
+        print"--> Outer loop: index n= $n || h0 = $h[0] || x =  $x[$n+$offset] || bound = $bound || out = $out[$n] \n \n";
+        
+        foreach my $k (1..$bound-1) {
+          
+            # Extra adding 
+            $out[$n] += $h[$k] * $x[$n+$offset-$k];
+            
+            print" \t Inner loop: Index  = $k || h = $h[$k] || x = $x[$n+$offset-$k] || out = $out[$n] \n  ";
+        }
+        
+        # leave an empty line for 2nd iteration of outer loop
+        print "\n";
+    }
+    
+    
+    print"============================================= \n \n";
+    
+    
+    print "\t \t Entering 2nd loop \n";
+    
+    
+    print"============================================= \n";
+    
+    foreach my $n (@x - $offset..$#x) {
+      
+      print"--> index n= $n \n \n";
+      
+        my $d     = $n+1-(@x-$offset);
+        
+        my $bound = min(scalar @h, @x+$d);
+
+        $out[$n] = $h[$d] * $x[$#x];
+        
+        print"--> Outer loop: index n= $n || d = $d || bound = $bound \n \n";
+        
+        foreach my $k ($d + 1..$bound-1) {
+            $out[$n] += $h[$k] * $x[$#x -($k-$d)];
+            
+            print" \t Inner loop: Index  = $k || h = $h[$k] || x = $x[$#x -($k-$d)] || out = $out[$n] \n  ";
+            
+            
+        }
+        
+        
+        print "\n";
+        
+    }
+
+
+
+
+
+
+    
+  
+
+    
+
